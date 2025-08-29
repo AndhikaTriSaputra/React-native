@@ -28,15 +28,20 @@ export const usePostNote = () => {
 }
 
 export const useDeleteNote = ()=>{
+    const queryClient = useQueryClient()
     return useMutation({
         mutationFn: async({id}:{id:number})=>{
             const {error} = await supabase.from("notes").delete().eq("id", id)
             if(error){console.log(error)}
+        },
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:['notes']})
         }
     })
 }
 
 export const useEditNote = ()=>{
+    const queryClient = useQueryClient
     return useMutation({
         mutationFn:async({id, content}:{id:number, content:string})=>{
             const date = new Date()
@@ -48,6 +53,9 @@ export const useEditNote = ()=>{
             if(error){
                 console.log(error)
             }
+        },
+        onSuccess:()=>{
+            queryClient.invalidateQueries({queryKey:['notes']})
         }
     })
 }

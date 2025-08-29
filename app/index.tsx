@@ -42,7 +42,7 @@ export default function Index() {
           onDelete={() => deleteNote({ id: note.id })}
           onNavigate={() => router.push({
             pathname:"/detail-note",
-            params:{id:note.id}
+            params:{id:note.id, content:note.content}
           })}
         />
       ))}
