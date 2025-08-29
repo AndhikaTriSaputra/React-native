@@ -4,8 +4,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import { createClient, processLock } from '@supabase/supabase-js'
 
 export const supabase = createClient(
-  "https://xqgjunvwnrvdbmolsypl.supabase.co",
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhxZ2p1bnZ3bnJ2ZGJtb2xzeXBsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTU4MjAyNDAsImV4cCI6MjA3MTM5NjI0MH0.TyVKnRu1IcViqcWInhOATrxfCB8lQtqEGLepsoHF8x4",
+  "https://zbnvhglzqzoitqxginop.supabase.co",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpibnZoZ2x6cXpvaXRxeGdpbm9wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ2MTMwNjUsImV4cCI6MjA3MDE4OTA2NX0.a4y4RaCYIrrsBMhkwHQePEko1M37tE9w0rVksL2pH_c",
   {
     auth: {
       storage: AsyncStorage,
