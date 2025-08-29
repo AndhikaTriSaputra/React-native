@@ -1,10 +1,14 @@
 import Ionicons from "@expo/vector-icons/Ionicons"
-import { View, Text, TouchableOpacity } from 'react-native'
-import React from 'react'
+import { View, Text, TouchableOpacity, TextInput, Button } from 'react-native'
+import React, { useState } from 'react'
 import { router, useLocalSearchParams } from 'expo-router'
+
+import { useEditNote } from "@/hooks/useNote"
 
 const DetailNote = () => {
   const params = useLocalSearchParams()
+  const [content, setContent] = useState(params.content)
+  const {error, mutate: editNote } = useEditNote()
   return (
     <View style={{marginLeft:"10"}}>
       <View style={{flexDirection: "row", padding: 10, justifyContent:"space-between", width:"100%", marginTop: "30"}}>
@@ -13,8 +17,21 @@ const DetailNote = () => {
       </TouchableOpacity>
       <Text>DetailNote</Text>
       </View>
-      <Text>{params.id}</Text>
-      <Text>{params.content}</Text>
+      <TextInput
+      style={{
+        borderColor: 'black',
+        borderWidth: 1,
+        width:"100%"
+      }}
+      onChangeText={(text)=> setContent(text)}
+      value={content as string}
+      />
+      <Button title="update" onPress={()=> editNote({
+        content:content as string,
+        id:parseInt(params.id as string)
+
+      })}/>
+
     </View >
   )
 }

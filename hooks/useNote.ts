@@ -1,5 +1,6 @@
 import { supabase } from "@/utils/supabase"
 import { Query, QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { router } from "expo-router"
 
 export const useGetNotes = () => {
     return useQuery({
@@ -41,7 +42,7 @@ export const useDeleteNote = ()=>{
 }
 
 export const useEditNote = ()=>{
-    const queryClient = useQueryClient
+    const queryClient = useQueryClient()
     return useMutation({
         mutationFn:async({id, content}:{id:number, content:string})=>{
             const date = new Date()
@@ -54,8 +55,10 @@ export const useEditNote = ()=>{
                 console.log(error)
             }
         },
-        onSuccess:()=>{
+         onSuccess:()=>{
             queryClient.invalidateQueries({queryKey:['notes']})
+            router.replace("/")
         }
+       
     })
 }
